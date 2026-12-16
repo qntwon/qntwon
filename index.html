@@ -1,50 +1,1130 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Qntwon</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QNTWON</title>
+
 <style>
+:root {
+  --red: #ff304c;
+  --background: #050405;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-  background: #111;
+  margin: 0;
+  background: var(--background);
   color: white;
-  font-family: Arial;
+  font-family: Arial, sans-serif;
+}
+
+#background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 75px;
+  background: rgba(8, 8, 8, 0.95);
+  border-right: 1px solid #382027;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding: 20px 8px;
+  z-index: 10;
+}
+
+.sidebar button {
+  width: 55px;
+  padding: 10px 0;
+  font-size: 23px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #aaa;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.sidebar button:hover {
+  background: #301018;
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.sidebar small {
+  display: block;
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+main {
+  position: relative;
+  margin-left: 75px;
+  padding: 40px;
+}
+
+section {
+  display: none;
+}
+
+section.active {
+  display: block;
+}
+
+#home.active {
+  height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(45px, 9vw, 100px);
+  font-weight: normal;
+  letter-spacing: 8px;
+  margin: 0;
+  background: linear-gradient(#ff9292, var(--red), #a80022);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 25px #ff003344);
+}
+
+.subtitle {
+  font-family: Georgia, serif;
+  letter-spacing: 2px;
+  color: #bbb;
+  margin: 15px 0 30px;
+}
+
+.search {
+  display: flex;
+  width: min(600px, 100%);
+  background: #10090d;
+  border: 1px solid #65303c;
+  border-radius: 12px;
+  padding: 7px;
+  box-shadow: 0 0 30px #ff003315;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  outline: none;
+  color: white;
+  background: #120d10;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.red-button {
+  padding: 12px 20px;
+  background: var(--red);
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  color: white;
+}
+
+.red-button:hover {
+  filter: brightness(1.25);
+}
+
+.shortcuts {
+  display: flex;
+  gap: 25px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.shortcut {
+  background: transparent;
+  border: none;
+  color: #bbb;
   text-align: center;
 }
-button {
-  background: #7655ff;
+
+.shortcut span {
+  width: 50px;
+  height: 50px;
+  font-size: 25px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #50212b;
+  border-radius: 12px;
+  color: var(--red);
+  background: #130b10;
+  margin-bottom: 10px;
+}
+
+.shortcut:hover span {
+  box-shadow: 0 0 20px #ff003366;
+  border-color: var(--red);
+}
+
+h2 {
+  font: 40px Georgia, serif;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.tile {
+  background: #130c12;
+  border: 1px solid #48242e;
+  border-radius: 14px;
+  padding: 22px;
+  text-align: center;
+}
+
+.tile:hover {
+  border-color: var(--red);
+}
+
+.game-icon {
+  font-size: 65px;
+  color: var(--red);
+  text-shadow: 0 0 25px #ff003366;
+}
+
+.tile p {
+  color: #aaa;
+  font-size: 13px;
+}
+
+.star {
+  background: #24121a;
+  border: 1px solid #50212b;
+  color: var(--red);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 20px;
+  margin-left: 6px;
+}
+
+.settings-box {
+  background: #130c12;
+  border: 1px solid #48242e;
+  border-radius: 14px;
+  padding: 25px;
+  max-width: 700px;
+}
+
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-bottom: 1px solid #382027;
+}
+
+.setting input {
+  width: auto;
+  accent-color: var(--red);
+}
+
+dialog {
+  background: #130c12;
+  border: 1px solid #65303c;
   color: white;
-  padding: 15px 25px;
-  border: none;
-  border-radius: 10px;
-  margin: 10px;
-  cursor: pointer;
+  width: min(95%, 550px);
+  border-radius: 15px;
+  text-align: center;
+  padding: 25px;
+}
+
+dialog::backdrop {
+  background: #000c;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-width: 300px;
+  margin: 20px auto;
+}
+
+.board button {
+  aspect-ratio: 1;
+  background: #28121d;
+  border: 1px solid #68303e;
+  border-radius: 8px;
+  color: var(--red);
+  font-size: 35px;
+}
+
+canvas.game {
+  background: #080508;
+  max-width: 100%;
+  border: 1px solid #65303c;
+}
+
+@media(max-width: 600px) {
+  .sidebar {
+    top: auto;
+    right: 0;
+    width: 100%;
+    height: 70px;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 5px;
+  }
+
+  .spacer {
+    display: none;
+  }
+
+  main {
+    margin-left: 0;
+    padding: 20px 20px 90px;
+  }
+
+  .logo {
+    letter-spacing: 4px;
+  }
 }
 </style>
 </head>
+
 <body>
-<h1>Qntwon</h1>
-<p>Website Library</p>
-<div id="sites">Loading websites...</div>
+
+<canvas id="background"></canvas>
+
+<nav class="sidebar">
+  <button onclick="show('home')">
+    ⌂<small>Home</small>
+  </button>
+
+  <button onclick="show('games')">
+    ✛<small>Games</small>
+  </button>
+
+  <button onclick="show('apps')">
+    ▦<small>Apps</small>
+  </button>
+
+  <button onclick="show('favorites')">
+    ☆<small>Favorites</small>
+  </button>
+
+  <div class="spacer"></div>
+
+  <button onclick="show('settings')">
+    ⚙<small>Settings</small>
+  </button>
+</nav>
+
+<main>
+
+<section id="home" class="active">
+
+  <h1 class="logo">QNTWON</h1>
+
+  <p class="subtitle">@qntwon on tiktok</p>
+
+  <form class="search" onsubmit="searchAll(event)">
+    <input id="searchInput" placeholder="Search games and apps" autocomplete="off">
+    <button class="red-button">→</button>
+  </form>
+
+  <div class="shortcuts">
+
+    <button class="shortcut" onclick="show('games')">
+      <span>✛</span>Games
+    </button>
+
+    <button class="shortcut" onclick="show('apps')">
+      <span>▦</span>Apps
+    </button>
+
+    <button class="shortcut" onclick="show('favorites')">
+      <span>☆</span>Favorites
+    </button>
+
+    <button class="shortcut" onclick="show('settings')">
+      <span>⚙</span>Settings
+    </button>
+
+  </div>
+
+</section>
+
+<section id="games">
+  <h2>Games</h2>
+  <input placeholder="Search games..." oninput="renderGames(this.value)">
+  <div class="grid" id="gameGrid"></div>
+</section>
+
+<section id="apps">
+  <h2>Apps</h2>
+  <input placeholder="Search apps..." oninput="renderApps(this.value)">
+  <p id="appStatus"></p>
+  <div class="grid" id="appGrid"></div>
+</section>
+
+<section id="favorites">
+  <h2>Favorites</h2>
+  <div class="grid" id="favoriteGrid"></div>
+</section>
+
+<section id="results">
+  <h2>Search Results</h2>
+  <div class="grid" id="resultGrid"></div>
+</section>
+
+<section id="settings">
+
+  <h2>Settings</h2>
+
+  <div class="settings-box">
+
+    <label class="setting">
+      Animated particles
+      <input type="checkbox" id="particleToggle" checked onchange="saveSettings()">
+    </label>
+
+    <label class="setting">
+      Perspective grid
+      <input type="checkbox" id="gridToggle" checked onchange="saveSettings()">
+    </label>
+
+    <label class="setting">
+      Reduce motion
+      <input type="checkbox" id="motionToggle" onchange="saveSettings()">
+    </label>
+
+    <label class="setting">
+      Accent color
+      <input type="color" id="accentColor" value="#ff304c" onchange="saveSettings()">
+    </label>
+
+    <br>
+
+    <button class="red-button" onclick="resetSettings()">
+      Reset appearance
+    </button>
+
+  </div>
+
+</section>
+
+</main>
+
+<dialog id="gameDialog">
+  <button class="red-button" onclick="document.getElementById('gameDialog').close()">
+    Close game
+  </button>
+  <h2 id="gameTitle"></h2>
+  <div id="gameContent"></div>
+</dialog>
 
 <script>
-fetch("https://qntwon-backend.onrender.com/sites")
-  .then(response => response.json())
-  .then(sites => {
-    const container = document.getElementById("sites");
-    container.textContent = "";
-    sites.forEach(site => {
-      const button = document.createElement("button");
-      button.textContent = site.name;
-      button.onclick = () => {
-        window.open(site.url, "_blank", "noopener,noreferrer");
-      };
-      container.appendChild(button);
-    });
-  })
-  .catch(() => {
-    document.getElementById("sites").textContent =
-      "Unable to connect to backend.";
+
+const $ = id => document.getElementById(id);
+
+function read(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function save(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {}
+}
+
+let favorites = read("qntwonFavorites", []);
+let apps = [];
+let cleanup = () => {};
+let loadingApps = false;
+
+const games = [
+  {
+    id: "tic",
+    name: "Tic Tac Toe",
+    icon: "×○",
+    description: "Play against the computer."
+  },
+  {
+    id: "snake",
+    name: "Snake",
+    icon: "↝",
+    description: "Collect dots and survive."
+  },
+  {
+    id: "memory",
+    name: "Memory Match",
+    icon: "◇",
+    description: "Find the matching cards."
+  },
+  {
+    id: "reaction",
+    name: "Reaction Test",
+    icon: "⚡",
+    description: "Test your reaction speed."
+  }
+];
+
+function show(id) {
+  document.querySelectorAll("section").forEach(section => {
+    section.classList.remove("active");
   });
+
+  $(id).classList.add("active");
+
+  if (id === "games") renderGames();
+  if (id === "apps") loadApps();
+  if (id === "favorites") {
+    renderFavorites();
+    loadApps();
+  }
+}
+
+function makeTile(item) {
+  const tile = document.createElement("div");
+  tile.className = "tile";
+
+  const icon = document.createElement("div");
+  icon.className = "game-icon";
+  icon.textContent = item.icon;
+
+  const title = document.createElement("h3");
+  title.textContent = item.name;
+
+  const description = document.createElement("p");
+  description.textContent = item.description;
+
+  const play = document.createElement("button");
+  play.className = "red-button";
+  play.textContent = item.url ? "Open" : "Play";
+
+  play.onclick = () => {
+    if (item.url) {
+      window.open(item.url, "_blank", "noopener,noreferrer");
+    } else {
+      openGame(item);
+    }
+  };
+
+  const star = document.createElement("button");
+  star.className = "star";
+  star.textContent = favorites.includes(item.id) ? "★" : "☆";
+
+  star.onclick = () => {
+    if (favorites.includes(item.id)) {
+      favorites = favorites.filter(id => id !== item.id);
+    } else {
+      favorites.push(item.id);
+    }
+
+    save("qntwonFavorites", favorites);
+    star.textContent = favorites.includes(item.id) ? "★" : "☆";
+
+    if ($("favorites").classList.contains("active")) {
+      renderFavorites();
+    }
+  };
+
+  tile.append(icon, title, description, play, star);
+  return tile;
+}
+
+function renderGrid(id, items) {
+  const container = $(id);
+  container.replaceChildren();
+
+  if (!items.length) {
+    container.textContent = "Nothing to display.";
+    return;
+  }
+
+  items.forEach(item => container.appendChild(makeTile(item)));
+}
+
+function renderGames(query = "") {
+  renderGrid("gameGrid", games.filter(game =>
+    game.name.toLowerCase().includes(query.toLowerCase())
+  ));
+}
+
+function renderApps(query = "") {
+  renderGrid("appGrid", apps.filter(app =>
+    app.name.toLowerCase().includes(query.toLowerCase())
+  ));
+}
+
+function renderFavorites() {
+  renderGrid("favoriteGrid",
+    [...games, ...apps].filter(item => favorites.includes(item.id))
+  );
+}
+
+async function loadApps() {
+  if (loadingApps) return;
+
+  loadingApps = true;
+  $("appStatus").textContent = "Connecting to apps directory...";
+
+  try {
+    const response = await fetch(
+      "https://qntwon-backend.onrender.com/sites"
+    );
+
+    if (!response.ok) throw new Error("Connection failed");
+
+    const data = await response.json();
+
+    apps = data.flatMap(item => {
+      try {
+        const url = new URL(item.url);
+
+        if (url.protocol !== "https:") return [];
+
+        return [{
+          id: "app-" + url.href,
+          name: String(item.name),
+          url: url.href,
+          icon: "↗",
+          description: url.hostname
+        }];
+      } catch {
+        return [];
+      }
+    });
+
+    $("appStatus").textContent = "";
+    renderApps();
+    renderFavorites();
+
+  } catch {
+    $("appStatus").textContent =
+      "Apps directory unavailable. Reopen Apps to retry.";
+  } finally {
+    loadingApps = false;
+  }
+}
+
+async function searchAll(event) {
+  event.preventDefault();
+
+  const query = $("searchInput").value.toLowerCase();
+
+  show("results");
+
+  function results() {
+    renderGrid("resultGrid", [...games, ...apps].filter(item =>
+      item.name.toLowerCase().includes(query)
+    ));
+  }
+
+  results();
+  await loadApps();
+  results();
+}
+
+function saveSettings() {
+  const settings = {
+    particles: $("particleToggle").checked,
+    grid: $("gridToggle").checked,
+    motion: $("motionToggle").checked,
+    color: $("accentColor").value
+  };
+
+  save("qntwonSettings", settings);
+
+  document.documentElement.style.setProperty("--red", settings.color);
+}
+
+function restoreSettings() {
+  const settings = read("qntwonSettings", {
+    particles: true,
+    grid: true,
+    motion: false,
+    color: "#ff304c"
+  });
+
+  $("particleToggle").checked = settings.particles;
+  $("gridToggle").checked = settings.grid;
+  $("motionToggle").checked = settings.motion;
+  $("accentColor").value = settings.color;
+
+  saveSettings();
+}
+
+function resetSettings() {
+  $("particleToggle").checked = true;
+  $("gridToggle").checked = true;
+  $("motionToggle").checked = false;
+  $("accentColor").value = "#ff304c";
+  saveSettings();
+}
+
+/* ANIMATED BACKGROUND */
+
+const canvas = $("background");
+const ctx = canvas.getContext("2d");
+let particles = [];
+
+function resize() {
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+
+  particles = Array.from({length: 150}, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    radius: 0.4 + Math.random() * 1.4,
+    speed: 0.1 + Math.random() * 0.4,
+    red: Math.random() > 0.4
+  }));
+}
+
+function animate() {
+  const w = canvas.width;
+  const h = canvas.height;
+  const center = w > 600 ? (w + 75) / 2 : w / 2;
+  const horizon = h * 0.7;
+  const accent = $("accentColor").value;
+
+  ctx.fillStyle = "#050405";
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(
+    center, horizon, 0,
+    center, horizon, Math.max(w, h) * 0.65
+  );
+
+  glow.addColorStop(0, accent + "45");
+  glow.addColorStop(1, "#050405");
+
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  if ($("particleToggle").checked) {
+    particles.forEach(p => {
+      ctx.fillStyle = p.red ? accent : "#ffffff";
+      ctx.globalAlpha = 0.6;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (!$("motionToggle").checked) {
+        p.y -= p.speed;
+        if (p.y < 0) p.y = h;
+      }
+    });
+  }
+
+  ctx.globalAlpha = 1;
+
+  if ($("gridToggle").checked) {
+    ctx.strokeStyle = accent + "40";
+
+    for (let i = -20; i <= 20; i++) {
+      ctx.beginPath();
+      ctx.moveTo(center, horizon);
+      ctx.lineTo(center + i * 100, h);
+      ctx.stroke();
+    }
+
+    for (let i = 0; i < 12; i++) {
+      const y = horizon + (h - horizon) * Math.pow(i / 12, 2.5);
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+      ctx.stroke();
+    }
+  }
+
+  requestAnimationFrame(animate);
+}
+
+window.addEventListener("resize", resize);
+
+/* GAMES */
+
+function openGame(game) {
+  cleanup();
+  $("gameContent").replaceChildren();
+  $("gameTitle").textContent = game.name;
+  $("gameDialog").showModal();
+
+  if (game.id === "tic") ticTacToe();
+  if (game.id === "snake") snake();
+  if (game.id === "memory") memory();
+  if (game.id === "reaction") reaction();
+}
+
+$("gameDialog").addEventListener("close", () => {
+  cleanup();
+  cleanup = () => {};
+});
+
+function ticTacToe() {
+  const host = $("gameContent");
+  const board = document.createElement("div");
+  board.className = "board";
+
+  const status = document.createElement("p");
+  status.textContent = "Your turn";
+
+  let cells = Array(9).fill("");
+  let ended = false;
+
+  const wins = [
+    [0,1,2], [3,4,5], [6,7,8],
+    [0,3,6], [1,4,7], [2,5,8],
+    [0,4,8], [2,4,6]
+  ];
+
+  function check(player) {
+    return wins.some(line =>
+      line.every(index => cells[index] === player)
+    );
+  }
+
+  function finish(player) {
+    if (check(player)) {
+      status.textContent =
+        player === "X" ? "You win!" : "Computer wins!";
+      ended = true;
+    } else if (cells.every(Boolean)) {
+      status.textContent = "Draw!";
+      ended = true;
+    }
+
+    return ended;
+  }
+
+  function draw() {
+    board.replaceChildren();
+
+    cells.forEach((value, index) => {
+      const button = document.createElement("button");
+      button.textContent = value;
+
+      button.onclick = () => {
+        if (ended || cells[index]) return;
+
+        cells[index] = "X";
+
+        if (!finish("X")) {
+          const free = cells.map((v, i) => v ? -1 : i)
+            .filter(i => i !== -1);
+
+          cells[free[Math.floor(Math.random() * free.length)]] = "O";
+          finish("O");
+        }
+
+        draw();
+      };
+
+      board.appendChild(button);
+    });
+  }
+
+  const restart = document.createElement("button");
+  restart.className = "red-button";
+  restart.textContent = "Restart";
+
+  restart.onclick = () => {
+    cells = Array(9).fill("");
+    ended = false;
+    status.textContent = "Your turn";
+    draw();
+  };
+
+  host.append(status, board, restart);
+  draw();
+}
+
+function snake() {
+  const host = $("gameContent");
+  const screen = document.createElement("canvas");
+
+  screen.width = 360;
+  screen.height = 360;
+  screen.className = "game";
+
+  const g = screen.getContext("2d");
+  const status = document.createElement("p");
+
+  let body, dx, dy, food, score, timer;
+
+  function newFood() {
+    const empty = [];
+
+    for (let x = 0; x < 18; x++) {
+      for (let y = 0; y < 18; y++) {
+        if (!body.some(p => p.x === x && p.y === y)) {
+          empty.push({x,y});
+        }
+      }
+    }
+
+    return empty[Math.floor(Math.random() * empty.length)];
+  }
+
+  function draw() {
+    g.fillStyle = "#080508";
+    g.fillRect(0, 0, 360, 360);
+
+    g.fillStyle = "#ff304c";
+
+    body.forEach(p => {
+      g.fillRect(p.x * 20 + 1, p.y * 20 + 1, 18, 18);
+    });
+
+    if (food) {
+      g.fillStyle = "#fff";
+      g.fillRect(food.x * 20 + 5, food.y * 20 + 5, 10, 10);
+    }
+  }
+
+  function step() {
+    const head = {
+      x: body[0].x + dx,
+      y: body[0].y + dy
+    };
+
+    const eating = food &&
+      food.x === head.x && food.y === head.y;
+
+    const collision = eating ? body : body.slice(0, -1);
+
+    if (
+      head.x < 0 || head.x >= 18 ||
+      head.y < 0 || head.y >= 18 ||
+      collision.some(p => p.x === head.x && p.y === head.y)
+    ) {
+      clearInterval(timer);
+      status.textContent = "Game over! Score: " + score;
+      return;
+    }
+
+    body.unshift(head);
+
+    if (eating) {
+      score++;
+      food = newFood();
+
+      if (!food) {
+        clearInterval(timer);
+        status.textContent = "You win!";
+        draw();
+        return;
+      }
+    } else {
+      body.pop();
+    }
+
+    status.textContent = "Score: " + score;
+    draw();
+  }
+
+  function reset() {
+    clearInterval(timer);
+    body = [{x:9,y:9},{x:8,y:9},{x:7,y:9}];
+    dx = 1;
+    dy = 0;
+    score = 0;
+    food = newFood();
+    status.textContent = "Score: 0";
+    draw();
+    timer = setInterval(step, 140);
+  }
+
+  function keys(event) {
+    const directions = {
+      ArrowUp: [0,-1],
+      ArrowDown: [0,1],
+      ArrowLeft: [-1,0],
+      ArrowRight: [1,0]
+    };
+
+    const direction = directions[event.key];
+
+    if (direction) {
+      event.preventDefault();
+
+      if (direction[0] !== -dx || direction[1] !== -dy) {
+        [dx, dy] = direction;
+      }
+    }
+  }
+
+  window.addEventListener("keydown", keys);
+
+  const restart = document.createElement("button");
+  restart.className = "red-button";
+  restart.textContent = "Restart";
+  restart.onclick = reset;
+
+  const controls = document.createElement("div");
+
+  [["↑","ArrowUp"],["←","ArrowLeft"],
+   ["↓","ArrowDown"],["→","ArrowRight"]].forEach(([label,key]) => {
+    const button = document.createElement("button");
+    button.className = "star";
+    button.textContent = label;
+    button.onclick = () => keys({key, preventDefault(){}});
+    controls.appendChild(button);
+  });
+
+  host.append(status, screen, controls, restart);
+  reset();
+
+  cleanup = () => {
+    clearInterval(timer);
+    window.removeEventListener("keydown", keys);
+  };
+}
+
+function memory() {
+  const host = $("gameContent");
+  const board = document.createElement("div");
+  board.className = "board";
+  board.style.gridTemplateColumns = "repeat(4, 1fr)";
+
+  const symbols = ["◆","●","▲","★","♠","♣","☾","♥"];
+  const cards = [...symbols, ...symbols];
+
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+
+  let first = null;
+  let locked = false;
+  let matches = 0;
+  let timer;
+
+  const status = document.createElement("p");
+  status.textContent = "Matches: 0 / 8";
+
+  cards.forEach((symbol, index) => {
+    const button = document.createElement("button");
+    button.textContent = "?";
+
+    button.onclick = () => {
+      if (locked || button.disabled || first?.index === index) return;
+
+      button.textContent = symbol;
+
+      if (!first) {
+        first = {index, symbol, button};
+        return;
+      }
+
+      if (first.symbol === symbol) {
+        first.button.disabled = true;
+        button.disabled = true;
+        first = null;
+        matches++;
+
+        status.textContent = matches === 8 ?
+          "You win!" : "Matches: " + matches + " / 8";
+      } else {
+        locked = true;
+
+        timer = setTimeout(() => {
+          first.button.textContent = "?";
+          button.textContent = "?";
+          first = null;
+          locked = false;
+        }, 750);
+      }
+    };
+
+    board.appendChild(button);
+  });
+
+  host.append(status, board);
+  cleanup = () => clearTimeout(timer);
+}
+
+function reaction() {
+  const host = $("gameContent");
+  const panel = document.createElement("button");
+
+  panel.className = "red-button";
+  panel.style.width = "100%";
+  panel.style.height = "200px";
+  panel.style.fontSize = "25px";
+  panel.textContent = "Click to start";
+
+  let state = "idle";
+  let timer;
+  let start;
+
+  panel.onclick = () => {
+    if (state === "idle") {
+      state = "waiting";
+      panel.style.background = "#a00025";
+      panel.textContent = "Wait...";
+
+      timer = setTimeout(() => {
+        state = "ready";
+        start = performance.now();
+        panel.style.background = "#168444";
+        panel.textContent = "CLICK NOW!";
+      }, 1500 + Math.random() * 2500);
+
+    } else if (state === "waiting") {
+      clearTimeout(timer);
+      panel.textContent = "Too early! Try again";
+      state = "idle";
+
+    } else {
+      const time = Math.round(performance.now() - start);
+      panel.textContent = time + " ms — Try again";
+      panel.style.background = "#ff304c";
+      state = "idle";
+    }
+  };
+
+  host.appendChild(panel);
+  cleanup = () => clearTimeout(timer);
+}
+
+restoreSettings();
+resize();
+animate();
+renderGames();
+
 </script>
 </body>
 </html>
