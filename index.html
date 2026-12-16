@@ -2,10 +2,49 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Qntwon</title>
+<title>Qntwon</title>
+<style>
+body {
+  background: #111;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+}
+button {
+  background: #7655ff;
+  color: white;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 10px;
+  margin: 10px;
+  cursor: pointer;
+}
+</style>
 </head>
-<body style="background:#111;color:white;text-align:center;">
-    <h1>Welcome to Qntwon</h1>
-    <p>Website is working!</p>
+<body>
+<h1>Qntwon</h1>
+<p>Website Library</p>
+<div id="sites">Loading websites...</div>
+
+<script>
+fetch("https://qntwon-backend.onrender.com/sites")
+  .then(response => response.json())
+  .then(sites => {
+    const container = document.getElementById("sites");
+    container.textContent = "";
+    sites.forEach(site => {
+      const button = document.createElement("button");
+      button.textContent = site.name;
+      button.onclick = () => {
+        window.open(site.url, "_blank", "noopener,noreferrer");
+      };
+      container.appendChild(button);
+    });
+  })
+  .catch(() => {
+    document.getElementById("sites").textContent =
+      "Unable to connect to backend.";
+  });
+</script>
 </body>
 </html>
